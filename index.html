@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        input { padding: 10px; margin-bottom: 10px; width: 80%; }
+        button { padding: 10px 20px; background: #00b900; color: white; border: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h2>กรุณากรอกรหัสผ่าน</h2>
+    <input type="password" id="passcode">
+    <br>
+    <button onclick="checkPass()">ตกลง</button>
+
+    <script>
+        // 2. เริ่มการทำงานของ LIFF
+        async function main() {
+            await liff.init({ liffId: "2009040395-p1wUTqGM" }); // เอามาจาก LINE Developers
+        }
+        main();
+
+        // 3. ฟังก์ชันเช็ครหัส
+        function checkPass() {
+            const input = document.getElementById('passcode').value;
+            if (input === "123456") {
+                liff.sendMessages([{ type: 'text', text: 'เข้าสู่ระบบสำเร็จ' }])
+                    .then(() => liff.closeWindow());
+            } else {
+                alert("รหัสผิด!");
+            }
+        }
+    </script>
+</body>
+</html>
